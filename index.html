@@ -227,7 +227,7 @@
 
     .sec-head {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .sec-kicker {
@@ -248,47 +248,6 @@
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 12px auto 0;
-    }
-
-    /* ================= EMOTIONAL JOURNEY ================= */
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .journey-card {
-      background: #ffffff;
-      border: 1px solid rgba(201, 162, 39, 0.35);
-      border-top: 4px solid var(--maroon);
-      border-radius: 12px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(94, 11, 21, 0.05);
-      transition: transform 0.3s ease;
-    }
-
-    .journey-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .journey-step {
-      display: inline-block;
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .journey-card h3 {
-      color: var(--maroon);
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-    }
-
-    .journey-card p {
-      font-size: 0.94rem;
-      color: var(--muted);
     }
 
     /* ================= ROYAL PRINTED SHAADI CARD ================= */
@@ -543,6 +502,207 @@
     }
     .btn-outline-classic:hover {
       background: #fff6e0;
+    }
+
+    /* ================= NEW: VERTICAL EVENT CARDS TIMELINE ================= */
+    .events-timeline-sec {
+      background: var(--cream);
+      padding-top: 56px;
+      padding-bottom: 48px;
+    }
+
+    .v-events-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 42px;
+    }
+
+    .v-events-wrap::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(201, 162, 39, 0.25), var(--gold), rgba(201, 162, 39, 0.25));
+    }
+
+    .v-event-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .v-event-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .v-event-dot {
+      position: absolute;
+      left: -40px;
+      top: 32px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--maroon-deep);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 0 4px var(--cream);
+    }
+
+    .v-event-item.featured .v-event-dot {
+      background: var(--gold-light);
+      border: 2.5px solid var(--maroon-deep);
+    }
+
+    .v-event-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: #fbf5e6;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 22px rgba(94, 11, 21, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .v-event-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(94, 11, 21, 0.09);
+    }
+
+    .v-event-icon {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(94, 11, 21, 0.06);
+      border: 1px solid rgba(94, 11, 21, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      margin-top: 2px;
+    }
+
+    .v-event-date {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .v-event-title {
+      font-family: 'Rozha One', serif;
+      font-size: 1.6rem;
+      color: var(--maroon-deep);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .v-event-time {
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    /* Featured Royal Maroon Wedding Card */
+    .v-event-item.featured .v-event-card {
+      background: linear-gradient(135deg, #560710 0%, #3d040a 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 14px 34px rgba(61, 6, 13, 0.24);
+    }
+
+    .v-event-item.featured .v-event-icon {
+      background: rgba(243, 217, 139, 0.1);
+      border: 1px solid rgba(243, 217, 139, 0.4);
+      color: var(--gold-light);
+    }
+
+    .v-event-item.featured .v-event-date {
+      color: var(--gold-light);
+    }
+
+    .v-event-item.featured .v-event-title {
+      color: #f3c451;
+    }
+
+    .v-event-item.featured .v-event-time {
+      color: #f5e6d3;
+    }
+
+    /* ================= NEW: STEP-BY-STEP WEDDING JOURNEY TIMELINE ================= */
+    .journey-timeline-sec {
+      background: linear-gradient(180deg, #fbf3e4 0%, var(--cream) 100%);
+      border-top: 1px solid rgba(201, 162, 39, 0.22);
+    }
+
+    .step-timeline {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 44px;
+    }
+
+    .step-timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), rgba(201, 162, 39, 0.45));
+    }
+
+    .step-item {
+      position: relative;
+      padding-bottom: 34px;
+    }
+
+    .step-item:last-child {
+      padding-bottom: 4px;
+    }
+
+    .step-dot {
+      position: absolute;
+      left: -44px;
+      top: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(94, 11, 21, 0.12);
+    }
+
+    .step-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--maroon-deep);
+    }
+
+    .step-date {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #a47b19;
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-family: 'Rozha One', serif;
+      font-size: 1.5rem;
+      color: var(--maroon-deep);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 0.98rem;
+      color: var(--ink);
     }
 
     /* ================= FAMILY SECTION ================= */
@@ -805,6 +965,40 @@
         display: inline;
       }
 
+      .v-events-wrap {
+        padding-left: 32px;
+      }
+
+      .v-event-dot {
+        left: -30px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .v-event-card {
+        padding: 18px 16px;
+        gap: 14px;
+      }
+
+      .v-event-icon {
+        width: 46px;
+        height: 46px;
+      }
+
+      .v-event-title {
+        font-size: 1.32rem;
+      }
+
+      .step-timeline {
+        padding-left: 36px;
+      }
+
+      .step-dot {
+        left: -36px;
+        width: 22px;
+        height: 22px;
+      }
+
       .sig-name {
         font-size: 1.75rem;
       }
@@ -845,37 +1039,6 @@
       <a href="#nimantran-patra" class="btn-gold">शाही निमंत्रण पत्र देखें ↓</a>
     </div>
   </header>
-
-  <!-- ================= EMOTIONAL JOURNEY ================= -->
-  <section class="reveal">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">उत्सव की उमंग</div>
-        <h2 class="sec-title">शहनाई की गूंज और बढ़ते कदम</h2>
-        <div class="divider"></div>
-      </div>
-
-      <div class="journey-grid">
-        <article class="journey-card">
-          <span class="journey-step">पहला पड़ाव</span>
-          <h3>घर में उत्सव की शुरुआत</h3>
-          <p>आँगन में सजती बंदनवार, ढोलक की थाप और अपनों की मुस्कान — हर बीतते दिन के साथ बढ़ रही है खुशियों की धड़कन।</p>
-        </article>
-
-        <article class="journey-card">
-          <span class="journey-step">दूसरा पड़ाव</span>
-          <h3>रस्मों की मिठास</h3>
-          <p>तिलक का सम्मान, मण्डप की पावन छांव और बड़ों का आशीर्वाद — हर रस्म में बसी है परंपरा और रिश्तों की गर्माहट।</p>
-        </article>
-
-        <article class="journey-card">
-          <span class="journey-step">पावन बेला</span>
-          <h3>शुभ मिलन का क्षण</h3>
-          <p>शहनाई की मधुर धुन और वैदिक मंत्रों के बीच, दो दिलों और दो परिवारों के अटूट बंधन की खूबसूरत शुरुआत।</p>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= DIGITAL SHAADI CARD ================= -->
   <section id="nimantran-patra" class="card-section reveal">
@@ -1005,6 +1168,124 @@
     </div>
   </section>
 
+  <!-- ================= NEW: VERTICAL EVENT CARDS TIMELINE ================= -->
+  <section class="events-timeline-sec reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">शुभ मुहूर्त</div>
+        <h2 class="sec-title">मांगलिक कार्यक्रमों की झलक</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="v-events-wrap">
+        <!-- Event 1: Shubh Tilak -->
+        <div class="v-event-item">
+          <span class="v-event-dot"></span>
+          <div class="v-event-card">
+            <div class="v-event-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="6"></circle>
+                <circle cx="12" cy="13" r="2" fill="currentColor"></circle>
+                <path d="M12 4v2M8.5 5.5l1 1.5M15.5 5.5l-1 1.5"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="v-event-date">बुधवार, 10 मार्च 2027</div>
+              <h3 class="v-event-title">शुभ तिलक</h3>
+              <p class="v-event-time">सायं 6:00 बजे — निवास स्थान, पिपरी खुर्द</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2: Mandap -->
+        <div class="v-event-item">
+          <span class="v-event-dot"></span>
+          <div class="v-event-card">
+            <div class="v-event-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 4l9 6.5"></path>
+                <path d="M5 10v9h14v-9"></path>
+                <path d="M10 19v-5h4v5"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="v-event-date">गुरुवार, 11 मार्च 2027</div>
+              <h3 class="v-event-title">मण्डप एवं प्रीतिभोज (मण्डप भोज)</h3>
+              <p class="v-event-time">रात्रि 7:00 बजे से आपके आगमन तक</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3: Shubh Vivah (Royal Highlighted Card) -->
+        <div class="v-event-item featured">
+          <span class="v-event-dot"></span>
+          <div class="v-event-card">
+            <div class="v-event-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9.5" cy="13.5" r="4.5"></circle>
+                <circle cx="14.5" cy="13.5" r="4.5"></circle>
+                <path d="M12 6l1.5 2h-3L12 6z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="v-event-date">शुक्रवार, 12 मार्च 2027</div>
+              <h3 class="v-event-title">शुभ विवाह (बारात प्रस्थान / पाणिग्रहण संस्कार)</h3>
+              <p class="v-event-time">सायं 7:00 बजे</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEW: STEP-BY-STEP EMOTIONAL TIMELINE ================= -->
+  <section class="journey-timeline-sec reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">उत्सव के हर पल</div>
+        <h2 class="sec-title">विवाह की पावन यात्रा</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="step-timeline">
+        <div class="step-item">
+          <span class="step-dot"></span>
+          <div class="step-date">10 मार्च, बुधवार</div>
+          <h3 class="step-title">शुभ तिलक</h3>
+          <p class="step-desc">तिलक का सम्मान, शगुन और बड़ों का आशीर्वाद। दोनों परिवारों का पहला औपचारिक मिलन।</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-dot"></span>
+          <div class="step-date">11 मार्च, गुरुवार</div>
+          <h3 class="step-title">हल्दी, मटकोर और मण्डप भोज</h3>
+          <p class="step-desc">हल्दी की महक, गीतों की गूँज और मण्डप की पावन छाँव में पूरे परिवार का भोज।</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-dot"></span>
+          <div class="step-date">12 मार्च, सुबह</div>
+          <h3 class="step-title">घर में तैयारी</h3>
+          <p class="step-desc">मण्डप सज चुका है, रिश्तेदार पहुँच रहे हैं और पूरे घर में रौनक है।</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-dot"></span>
+          <div class="step-date">12 मार्च, दोपहर</div>
+          <h3 class="step-title">दूल्हे का श्रृंगार</h3>
+          <p class="step-desc">सेहरा, शेरवानी और माँ का टीका। रवि अब दूल्हा बनने को तैयार हैं।</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-dot"></span>
+          <div class="step-date">12 मार्च, शाम</div>
+          <h3 class="step-title">बारात प्रस्थान</h3>
+          <p class="step-desc">शहनाई की मधुर गूँज, अपनों की खुशियाँ और एक नए जीवन की शुभ शुरुआत।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FAMILY SECTION ================= -->
   <section class="reveal">
     <div class="container">
@@ -1101,94 +1382,3 @@
     const weddingDate = new Date("2027-03-12T19:00:00+05:30").getTime();
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = weddingDate - now;
-
-      if (diff <= 0) {
-        document.getElementById("countdown").innerHTML =
-          '<div class="cd-box" style="min-width:240px;"><span class="cd-num" style="font-size:1.3rem;">शुभ विवाह संपन्न</span></div>';
-        return;
-      }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 2. Scroll Reveal Animation
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    // 3. Toast Helper
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    // 4. WhatsApp Share Link
-    const shareText =
-      "॥ श्री गणेशाय नमः ॥\nआयुष्मान रवि कश्यप के शुभ विवाह महोत्सव (12 मार्च 2027) में आप सपरिवार सादर आमंत्रित हैं।\nडिजिटल निमंत्रण पत्र देखें: " +
-      window.location.href;
-    document.getElementById("whatsappShareBtn").href =
-      "https://wa.me/?text=" + encodeURIComponent(shareText);
-
-    // 5. Copy Link
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("निमंत्रण लिंक कॉपी हो गया है!");
-      } catch {
-        showToast("लिंक कॉपी नहीं हो सका, कृपया ब्राउज़र से कॉपी करें।");
-      }
-    });
-
-    // 6. Direct Card Download as PNG
-    document.getElementById("downloadCardBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("downloadCardBtn");
-      const card = document.getElementById("shaadi-card");
-      const originalText = btn.textContent;
-
-      btn.textContent = "कार्ड तैयार हो रहा है...";
-      btn.disabled = true;
-
-      try {
-        const canvas = await html2canvas(card, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#fcf4e3"
-        });
-        const link = document.createElement("a");
-        link.download = "Ravi-Kashyap-Shubh-Vivah-Card.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("निमंत्रण कार्ड डाउनलोड हो गया!");
-      } catch (err) {
-        showToast("डाउनलोड में समस्या आई, कृपया दोबारा प्रयास करें।");
-      } finally {
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }
-    });
-  </script>
-</body>
-</html>
