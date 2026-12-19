@@ -25,7 +25,7 @@
       --muted: #6b4e45;
     }
 
-    * {
+- {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -1382,3 +1382,94 @@
     const weddingDate = new Date("2027-03-12T19:00:00+05:30").getTime();
 
     function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="cd-box" style="min-width:240px;"><span class="cd-num" style="font-size:1.3rem;">शुभ विवाह संपन्न</span></div>';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Scroll Reveal Animation
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // 3. Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // 4. WhatsApp Share Link
+    const shareText =
+      "॥ श्री गणेशाय नमः ॥\nआयुष्मान रवि कश्यप के शुभ विवाह महोत्सव (12 मार्च 2027) में आप सपरिवार सादर आमंत्रित हैं।\nडिजिटल निमंत्रण पत्र देखें: " +
+      window.location.href;
+    document.getElementById("whatsappShareBtn").href =
+      "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+    // 5. Copy Link
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("निमंत्रण लिंक कॉपी हो गया है!");
+      } catch {
+        showToast("लिंक कॉपी नहीं हो सका, कृपया ब्राउज़र से कॉपी करें।");
+      }
+    });
+
+    // 6. Direct Card Download as PNG
+    document.getElementById("downloadCardBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadCardBtn");
+      const card = document.getElementById("shaadi-card");
+      const originalText = btn.textContent;
+
+      btn.textContent = "कार्ड तैयार हो रहा है...";
+      btn.disabled = true;
+
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#fcf4e3"
+        });
+        const link = document.createElement("a");
+        link.download = "Ravi-Kashyap-Shubh-Vivah-Card.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("निमंत्रण कार्ड डाउनलोड हो गया!");
+      } catch (err) {
+        showToast("डाउनलोड में समस्या आई, कृपया दोबारा प्रयास करें।");
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
