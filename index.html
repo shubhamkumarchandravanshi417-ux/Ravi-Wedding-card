@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
-  <!-- html2canvas for Direct PNG Card Download -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- html2canvas for Direct PNG Card Download (defer so it never blocks page load) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
     :root {
@@ -25,7 +25,7 @@
       --muted: #6b4e45;
     }
 
-- {
+    * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -54,17 +54,6 @@
 
     .font-shlok {
       font-family: 'Tiro Devanagari Hindi', serif;
-    }
-
-    /* Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     @keyframes floatSlow {
@@ -177,7 +166,6 @@
       background: rgba(255, 249, 240, 0.08);
       border: 1px solid rgba(243, 217, 139, 0.45);
       border-radius: 8px;
-      backdrop-filter: blur(4px);
     }
 
     .cd-num {
@@ -274,7 +262,6 @@
       position: relative;
     }
 
-    /* Decorative Corners */
     .corner {
       position: absolute;
       width: 24px;
@@ -360,7 +347,7 @@
       font-style: italic;
     }
 
-    /* ===== ALIGNED SCHEDULE TABLE INSIDE CARD ===== */
+    /* Aligned Schedule Table Inside Card */
     .card-schedule {
       margin: 24px 0;
       border: 1px solid rgba(201, 162, 39, 0.65);
@@ -436,7 +423,6 @@
       margin-right: 4px;
     }
 
-    /* Card Footer Meta */
     .card-meta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -462,7 +448,6 @@
       color: var(--maroon);
     }
 
-    /* Classy Action Bar */
     .card-actions {
       display: flex;
       justify-content: center;
@@ -504,7 +489,7 @@
       background: #fff6e0;
     }
 
-    /* ================= NEW: VERTICAL EVENT CARDS TIMELINE ================= */
+    /* ================= VERTICAL EVENT CARDS TIMELINE ================= */
     .events-timeline-sec {
       background: var(--cream);
       padding-top: 56px;
@@ -630,7 +615,7 @@
       color: #f5e6d3;
     }
 
-    /* ================= NEW: STEP-BY-STEP WEDDING JOURNEY TIMELINE ================= */
+    /* ================= STEP-BY-STEP EMOTIONAL TIMELINE ================= */
     .journey-timeline-sec {
       background: linear-gradient(180deg, #fbf3e4 0%, var(--cream) 100%);
       border-top: 1px solid rgba(201, 162, 39, 0.22);
@@ -867,10 +852,10 @@
       font-size: 2rem;
       line-height: 1.2;
       letter-spacing: 1px;
+      color: var(--gold-light);
       background: linear-gradient(180deg, #fff5d1 0%, #f3d98b 45%, #c9a227 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 12px rgba(201, 162, 39, 0.25);
     }
 
     .sig-sep {
@@ -887,11 +872,6 @@
       text-decoration: none;
       border-bottom: 1px solid rgba(243, 217, 139, 0.45);
       padding-bottom: 1px;
-      transition: opacity 0.2s ease;
-    }
-
-    .sig-phone:hover {
-      opacity: 0.85;
     }
 
     .sig-role {
@@ -925,6 +905,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       opacity: 0;
+      pointer-events: none;
       transition: all 0.35s ease;
       z-index: 999;
     }
@@ -1041,7 +1022,7 @@
   </header>
 
   <!-- ================= DIGITAL SHAADI CARD ================= -->
-  <section id="nimantran-patra" class="card-section reveal">
+  <section id="nimantran-patra" class="card-section">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">स्नेह निमंत्रण</div>
@@ -1168,8 +1149,8 @@
     </div>
   </section>
 
-  <!-- ================= NEW: VERTICAL EVENT CARDS TIMELINE ================= -->
-  <section class="events-timeline-sec reveal">
+  <!-- ================= VERTICAL EVENT CARDS TIMELINE ================= -->
+  <section class="events-timeline-sec">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">शुभ मुहूर्त</div>
@@ -1178,7 +1159,6 @@
       </div>
 
       <div class="v-events-wrap">
-        <!-- Event 1: Shubh Tilak -->
         <div class="v-event-item">
           <span class="v-event-dot"></span>
           <div class="v-event-card">
@@ -1197,7 +1177,6 @@
           </div>
         </div>
 
-        <!-- Event 2: Mandap -->
         <div class="v-event-item">
           <span class="v-event-dot"></span>
           <div class="v-event-card">
@@ -1216,7 +1195,6 @@
           </div>
         </div>
 
-        <!-- Event 3: Shubh Vivah (Royal Highlighted Card) -->
         <div class="v-event-item featured">
           <span class="v-event-dot"></span>
           <div class="v-event-card">
@@ -1238,8 +1216,8 @@
     </div>
   </section>
 
-  <!-- ================= NEW: STEP-BY-STEP EMOTIONAL TIMELINE ================= -->
-  <section class="journey-timeline-sec reveal">
+  <!-- ================= STEP-BY-STEP EMOTIONAL TIMELINE ================= -->
+  <section class="journey-timeline-sec">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">उत्सव के हर पल</div>
@@ -1287,7 +1265,7 @@
   </section>
 
   <!-- ================= FAMILY SECTION ================= -->
-  <section class="reveal">
+  <section>
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">स्नेही परिजन</div>
@@ -1405,20 +1383,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 2. Scroll Reveal Animation
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    // 3. Toast Helper
+    // 2. Toast Helper
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -1426,14 +1391,14 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    // 4. WhatsApp Share Link
+    // 3. WhatsApp Share Link
     const shareText =
       "॥ श्री गणेशाय नमः ॥\nआयुष्मान रवि कश्यप के शुभ विवाह महोत्सव (12 मार्च 2027) में आप सपरिवार सादर आमंत्रित हैं।\nडिजिटल निमंत्रण पत्र देखें: " +
       window.location.href;
     document.getElementById("whatsappShareBtn").href =
       "https://wa.me/?text=" + encodeURIComponent(shareText);
 
-    // 5. Copy Link
+    // 4. Copy Link
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
@@ -1443,11 +1408,16 @@
       }
     });
 
-    // 6. Direct Card Download as PNG
+    // 5. Direct Card Download as PNG
     document.getElementById("downloadCardBtn").addEventListener("click", async () => {
       const btn = document.getElementById("downloadCardBtn");
       const card = document.getElementById("shaadi-card");
       const originalText = btn.textContent;
+
+      if (typeof html2canvas === "undefined") {
+        showToast("कार्ड डाउनलोड लाइब्रेरी लोड हो रही है, 2 सेकंड बाद प्रयास करें।");
+        return;
+      }
 
       btn.textContent = "कार्ड तैयार हो रहा है...";
       btn.disabled = true;
