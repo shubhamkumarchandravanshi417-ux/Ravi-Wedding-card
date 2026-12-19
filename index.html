@@ -875,107 +875,50 @@
       color: var(--maroon-deep);
     }
 
-    /* ================= CLASSIC ROYAL SIGNATURE PLAQUE (SHUBHAM) ================= */
-    .signature-plaque {
-      max-width: 580px;
-      margin: 38px auto 0;
-      padding: 8px;
-      background: linear-gradient(145deg, #240307, #4a0811);
-      border: 1.5px solid var(--gold);
+    /* ================= CLEAN COMPACT CREDIT BOX (SHUBHAM) ================= */
+    .credit-box {
+      max-width: 440px;
+      margin: 28px auto 0;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 162, 39, 0.7);
       border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), inset 0 0 26px rgba(201, 162, 39, 0.14);
-      position: relative;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .signature-inner {
-      border: 1px solid rgba(246, 225, 164, 0.45);
-      border-radius: 8px;
-      padding: 24px 22px 20px;
-      position: relative;
+    .credit-main {
+      font-size: 0.96rem;
+      color: #f5e6d3;
+      font-weight: 500;
     }
 
-    .sig-corner {
-      position: absolute;
-      width: 15px;
-      height: 15px;
-      border: 2px solid var(--gold-light);
-    }
-    .sig-corner.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
-    .sig-corner.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
-    .sig-corner.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
-    .sig-corner.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
-
-    .sig-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 2px;
+    .credit-name {
       color: var(--gold-light);
-      opacity: 0.92;
-      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.4px;
     }
 
-    .sig-dedication {
-      font-size: 0.95rem;
-      color: #f7ead7;
-      margin-bottom: 14px;
-    }
-
-    .sig-divider {
-      width: 96px;
-      height: 1px;
-      margin: 0 auto 14px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-    }
-
-    .sig-name-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .sig-name {
-      font-family: 'Rozha One', serif;
-      font-size: 2.05rem;
-      line-height: 1.2;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      background: linear-gradient(180deg, #fff6d6 0%, #f3d98b 45%, #c9a227 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .sig-sep {
-      color: rgba(246, 225, 164, 0.5);
-      font-size: 1.35rem;
-      font-weight: 300;
-    }
-
-    .sig-phone {
-      font-size: 1.14rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--gold-light);
+    .credit-phone {
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--gold-bright);
       text-decoration: none;
-      border-bottom: 1px solid rgba(246, 225, 164, 0.45);
-      padding-bottom: 1px;
-    }
-
-    .sig-role {
-      margin-top: 6px;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--gold-light);
+      letter-spacing: 0.8px;
     }
 
-    .sig-promo {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(246, 225, 164, 0.35);
-      font-size: 0.82rem;
-      color: #e8d5b7;
-      letter-spacing: 0.3px;
+    .credit-phone:hover {
+      text-decoration: underline;
+    }
+
+    .credit-sub {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(246, 225, 164, 0.25);
+      font-size: 0.78rem;
+      color: #d9c3a5;
     }
 
     /* Toast Message */
@@ -1501,29 +1444,14 @@
       आपके स्नेहिल आगमन की प्रतीक्षा में — समस्त चंद्रवंशी परिवार
     </p>
 
-    <!-- Classic Royal Highlighted Signature Plaque -->
-    <div class="signature-plaque">
-      <div class="signature-inner">
-        <span class="sig-corner tl"></span>
-        <span class="sig-corner tr"></span>
-        <span class="sig-corner bl"></span>
-        <span class="sig-corner br"></span>
-
-        <div class="sig-eyebrow">✦ &nbsp; स्नेहभरी डिजिटल भेंट &nbsp; ✦</div>
-        <p class="sig-dedication">भैया के शुभ विवाह के पावन अवसर पर, छोटे भाई की ओर से सादर समर्पित</p>
-        <div class="sig-divider"></div>
-
-        <div class="sig-name-row">
-          <span class="sig-name">शुभम</span>
-          <span class="sig-sep">|</span>
-          <a href="tel:8953102852" class="sig-phone">8953102852</a>
-        </div>
-
-        <div class="sig-role">दूल्हे का भाई &nbsp;•&nbsp; स्नेहपूर्वक निर्मित</div>
-
-        <p class="sig-promo">
-          ऐसे ही डिजिटल निमंत्रण कार्ड या वेबसाइट बनवाने के लिए संपर्क करें
-        </p>
+    <!-- Clean Compact Credit Box -->
+    <div class="credit-box">
+      <div class="credit-main">
+        Created by <span class="credit-name">Shubham</span> (दूल्हे का भाई)
+      </div>
+      <a href="tel:8953102852" class="credit-phone">📞 8953102852</a>
+      <div class="credit-sub">
+        ऐसे ही डिजिटल कार्ड या वेबसाइट बनवाने के लिए संपर्क करें
       </div>
     </div>
   </footer>
